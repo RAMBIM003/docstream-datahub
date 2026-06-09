@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; color: #1a1a1a; background: #fff; }
+
+    .header { background: #00C9A7; color: #fff; padding: 24px 32px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .header-brand { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+    .header-sub { font-size: 11px; opacity: 0.85; margin-top: 3px; }
+    .header-meta { text-align: right; font-size: 11px; opacity: 0.9; }
+    .header-meta strong { display: block; font-size: 14px; margin-bottom: 2px; text-transform: capitalize; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 3px 12px; font-size: 10px; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .body { padding: 24px 32px; }
+
+    .meta-row { display: flex; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #F0F0F0; }
+    .meta-block { font-size: 11px; color: #888; }
+    .meta-block strong { display: block; font-size: 13px; color: #1a1a1a; margin-bottom: 2px; text-transform: capitalize; }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    thead tr { background: #F5F5F5; }
+    th { padding: 8px 10px; text-align: left; font-size: 10px; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+    td { padding: 8px 10px; border-bottom: 1px solid #F5F5F5; color: #1a1a1a; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) { background: #FAFAFA; }
+
+    .footer { background: #F9F9F9; padding: 12px 32px; display: flex; justify-content: space-between; font-size: 10px; color: #aaa; margin-top: 8px; }
+    .row-count { background: #E6FAF7; color: #0D6E5F; border-radius: 20px; padding: 4px 14px; font-size: 11px; font-weight: 600; display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="header-brand">DocStream</div>
+      <div class="header-sub">Automated data export</div>
+      <span class="badge"><%= reportType %></span>
+    </div>
+    <div class="header-meta">
+      <strong><%= tableName %> export</strong>
+      Generated: <%= generatedAt %>
+      <div style="margin-top:4px; font-size:10px">Report ID: #DS-<%= Date.now().toString().slice(-8) %></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="meta-row">
+      <div class="meta-block">
+        <strong><%= tableName %></strong>
+        Source table
+      </div>
+      <div class="meta-block" style="text-align:right">
+        <strong><%= rows.length %> rows</strong>
+        exported (limit: <%= limit %>)
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <% columns.forEach(col => { %>
+              <th><%= col %></th>
+            <% }) %>
+          </tr>
+        </thead>
+        <tbody>
+          <% rows.forEach((row, i) => { %>
+          <tr>
+            <td style="color:#aaa"><%= i + 1 %></td>
+            <% columns.forEach(col => { %>
+              <td><%= row[col] !== null && row[col] !== undefined ? String(row[col]).substring(0, 80) : '—' %></td>
+            <% }) %>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>DocStream — Powered by Ajiree</span>
+    <span class="row-count"><%= rows.length %> rows exported</span>
+    <span>System generated — no signature required</span>
+  </div>
+</body>
+</html>
