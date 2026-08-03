@@ -52,25 +52,28 @@ docstream-datahub/
 
 
  Quickstart & Local Setup
-1. Clone the Repository
+**1. Clone the Repository**
 bash
 git clone [https://github.com/RAMBIM003/docstream-datahub.git](https://github.com/RAMBIM003/docstream-datahub.git)
 cd docstream-datahub
-2. Backend Setup
+**2. Backend Setup**
 Bash
 cd backend
 npm install
-# Configure your environment variables (.env)
+
+Configure your environment variables (.env)
 npm start
-3. Frontend Setup
+
+**3. Frontend Setup**
 Bash
 cd ../frontend
 npm install
 npm run dev
-4. Database Setup
+
+**4. Database Setup**
 Execute migrations and seed data in the /database directory to initialize the PostgreSQL metadata tables.
 
-*API & AI Integration*
+**API & AI Integration**
 DocStream exposes structured REST endpoints enabling AI agents to query metadata safely:
 
 GET /api/search?q={term} — Search datasets, columns, and tags.
