@@ -60,8 +60,6 @@ cd docstream-datahub
 Bash
 cd backend
 npm install
-
-Configure your environment variables (.env)
 npm start
 
 **3. Frontend Setup**
