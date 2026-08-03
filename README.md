@@ -52,11 +52,15 @@ docstream-datahub/
 
 
  Quickstart & Local Setup
+ 
 **1. Clone the Repository**
+
 bash
 git clone [https://github.com/RAMBIM003/docstream-datahub.git](https://github.com/RAMBIM003/docstream-datahub.git)
 cd docstream-datahub
+
 **2. Backend Setup**
+
 Bash
 cd backend
 npm install
